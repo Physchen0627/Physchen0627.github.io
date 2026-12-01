@@ -546,7 +546,7 @@ coursework: true
   <p>（1）沿用上题中符号，对于2p态的氢原子，\(J\)与\(F\)的可能值如何？</p>
 
   <p>（2）假设\({\ket{n,l,m}}\)是氢原子的哈密顿算符\(H_0\)的定态。（氢原子无自旋）</p>
-  <p>再设将\(\mathbf{L}\)和\(\mathbf{S}\)相加以构成\(\mathbf{J}\)时所得到的基为\({\ket{n,l,s,J,M_J}}\)（\(M_J \hbar\)是\(J_z\)的本征值）；将\(\mathbf{J}\)和\(\mathbf{I}\)相加以构成\(\mathbf{F}\)时所得到的基为\({\ket{n,l,s,J,I,F,M_F}}\)。（\(M_F \hbar是\)\(F_z\)的本征值）。</p>
+  <p>再设将\(\mathbf{L}\)和\(\mathbf{S}\)相加以构成\(\mathbf{J}\)时所得到的基为\({\ket{n,l,s,J,M_J}}\)（\(M_J \hbar\)是\(J_z\)的本征值）；将\(\mathbf{J}\)和\(\mathbf{I}\)相加以构成\(\mathbf{F}\)时所得到的基为\({\ket{n,l,s,J,I,F,M_F}}\)。（\(M_F \hbar是\)\(F_z\)的本征值）</p>
   <p>电子的磁矩算符为：</p>
   <div class="aqm-equation">
   \[
