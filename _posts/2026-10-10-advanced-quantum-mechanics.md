@@ -552,7 +552,7 @@ coursework: true
   \[
   \begin{aligned}
     \mathbf{M} 
-      &= \mu_{B} (\mathbf(L)+2\mathbf{S})/\habr
+      &= \mu_{B} (\mathbf(L)+2\mathbf{S})/\hbar
   \end{aligned}
   \]
   </div>
@@ -564,7 +564,7 @@ coursework: true
   \end{aligned}
   \]
   </div>
-  <p>张成子空间\(\varepsilon(n=2,l=1,s=1/2,J,I=1/2,F)\);在每一个这样的子空间\(\varepsilon\)中，根据投影定理，可以写出：</p>
+  <p>张成子空间\(\mathscr{E}(n=2,l=1,s=1/2,J,I=1/2,F)\);在每一个这样的子空间\(\mathscr{E}\)中，根据投影定理，可以写出：</p>
   <div class="aqm-equation">
   \[
   \begin{aligned}
