@@ -546,8 +546,35 @@ coursework: true
   <p>（1）沿用上题中符号，对于2p态的氢原子，\(J\)与\(F\)的可能值如何？</p>
 
   <p>（2）假设\({\ket{n,l,m}}\)是氢原子的哈密顿算符\(H_0\)的定态。（氢原子无自旋）</p>
-  <p>再设将\(\mathbf{L}\)和\(\mathbf{S}\)相加以构成\(\mathbf{J}\)时所得到的基为\({\ket{n,l,s,J,M_J}}\)（\(M_J \hbar\)是\(J_z\)的本征值）；将\(\mathbf{J}\)和\(\mathbf{I}\)相加以构成\(\mathbf{F}\)时所得到的基为\({\ket{n,l,s,J,I,F,M_F}}\)。（\(M_F \hbar是\(F_z\)的本征值\)）。</p>
- 
+  <p>再设将\(\mathbf{L}\)和\(\mathbf{S}\)相加以构成\(\mathbf{J}\)时所得到的基为\({\ket{n,l,s,J,M_J}}\)（\(M_J \hbar\)是\(J_z\)的本征值）；将\(\mathbf{J}\)和\(\mathbf{I}\)相加以构成\(\mathbf{F}\)时所得到的基为\({\ket{n,l,s,J,I,F,M_F}}\)。（\(M_F \hbar是\)\(F_z\)的本征值）。</p>
+  <p>电子的磁矩算符为：</p>
+  <div class="aqm-equation">
+  \[
+  \begin{aligned}
+    \mathbf{M} 
+      &= \mu_{B} (\mathbf(L)+2\mathbf{S})/\habr
+  \end{aligned}
+  \]
+  </div>
+  <p>在2p态中，与\(J\)和\(F\)的固定值对应的\(2F+1\)个矢量为：</p>
+  <div class="aqm-equation">
+  \[
+  \begin{aligned}
+    \ket{n=2,l=1,s=\frac{1}{2},J,I=\frac{1}{2},F,M_F}
+  \end{aligned}
+  \]
+  </div>
+  <p>张成子空间\(\varepsilon(n=2,l=1,s=1/2,J,I=1/2,F)\);在每一个这样的子空间\(\varepsilon\)中，根据投影定理，可以写出：</p>
+  <div class="aqm-equation">
+  \[
+  \begin{aligned}
+    \mathbf{M} 
+      &= g_{JF}\mu_{B}\mathbf{F}/\hbar
+  \end{aligned}
+  \]
+  </div>
+  <p>试计算对应于2p态的郎德因子\(g_{JF}\)的诸可能值</p>
+
   </section>
 </div>
 
