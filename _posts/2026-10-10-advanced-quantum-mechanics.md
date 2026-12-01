@@ -573,7 +573,7 @@ coursework: true
   \end{aligned}
   \]
   </div>
-  <p>试计算对应于2p态的郎德因子\(g_{JF}\)的诸可能值</p>
+  <p>试计算对应于2p态的郎德因子\(g_{JF}\)的诸可能值。</p>
 
   </section>
 </div>
