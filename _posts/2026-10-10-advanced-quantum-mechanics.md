@@ -550,7 +550,7 @@ coursework: true
   \[
   \begin{aligned}
     \mathbf{M} 
-      &= \mu_{B} (\mathbf(L)+2\mathbf{S})/\hbar
+      &= \mu_{B} (\mathbf{L}+2\mathbf{S})/\hbar
   \end{aligned}
   \]
   </div>
