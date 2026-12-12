@@ -625,7 +625,6 @@ coursework: true
   \end{aligned}
   \]
   </div>
-
   <p>（2）证明：</p>
   \[
   \begin{aligned}
