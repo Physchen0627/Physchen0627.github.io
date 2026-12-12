@@ -583,6 +583,62 @@ coursework: true
   </div>
   <p>试计算对应于2p态的郎德因子\(g_{JF}\)的诸可能值。</p>
 
+  <h3>作业十三</h3>
+
+  <p>1.利用课堂定义的符号约定，完成一下两个问题。</p>
+
+  <p>（1）验证\([\mathbf{J}, \mathbf{T_{Q}^{k}}]\)之间的对易关系，从而证明它是不可约球张量算子。</p>
+
+  <p>（2）讨论\(D(R)\,T^{(k)}_Q\,D^\dagger(R)\)，从而验证它是不可约球张量算子。</p>
+
+  <p>2.考虑轨道角动量量子数为\(\ell\geq 1\),自旋角动量为\(s=\tfrac12\)的粒子。总角动量为：</p>
+  <div class="aqm-equation">
+  \[
+  \begin{aligned}
+    \mathbf{J} 
+      &= \mathbf{L}+\mathbf{S}
+  \end{aligned}
+  \]
+  </div>
+  <p>手动推导两组耦合态在非耦合基下的展开式，从中读出CG系数。</p>
+
+  <p>（1）从归一化的最高权态：</p>
+  <div class="aqm-equation">
+  \[
+  \begin{aligned}
+    \left|\ell+\tfrac12,\ell+\tfrac12\right\rangle
+    &= |\ell,+\rangle 
+  \end{aligned}
+  \]
+  </div>
+  <p>出发，利用\(J_-=L_-+S_-\)逐次降低\(M\)，证明：</p>
+  \[
+  \begin{aligned}
+    \left|\ell+\tfrac12,M\right\rangle
+    &= \frac{1}{\sqrt{2\ell+1}}
+    \Bigl[
+    \sqrt{\ell+\tfrac12+M}\,
+    \left|M-\tfrac12,+\right\rangle
+    &+ \sqrt{\ell+\tfrac12-M}\,
+    \left|M+\tfrac12,-\right\rangle
+    \Bigr]. 
+  \end{aligned}
+  \]
+  </div>
+
+  <p>（2）证明：</p>
+  \[
+  \begin{aligned}
+    \left|\ell-\tfrac12,M\right\rangle
+    &= \frac{1}{\sqrt{2\ell+1}}
+    \Bigl[
+    \sqrt{\ell+\tfrac12+M}\,
+    \left|M+\tfrac12,-\right\rangle
+    &- \sqrt{\ell+\tfrac12-M}\,
+    \left|M-\tfrac12,+\right\rangle
+    \Bigr].
+  \end{aligned}
+  \]
   </section>
 </div>
 
