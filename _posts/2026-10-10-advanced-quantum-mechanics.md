@@ -612,6 +612,7 @@ coursework: true
   \]
   </div>
   <p>出发，利用\(J_-=L_-+S_-\)逐次降低\(M\)，证明：</p>
+  <div class="aqm-equation">
   \[
   \begin{aligned}
     \left|\ell+\tfrac12,M\right\rangle
@@ -626,6 +627,7 @@ coursework: true
   \]
   </div>
   <p>（2）证明：</p>
+  <div class="aqm-equation">
   \[
   \begin{aligned}
     \left|\ell-\tfrac12,M\right\rangle
