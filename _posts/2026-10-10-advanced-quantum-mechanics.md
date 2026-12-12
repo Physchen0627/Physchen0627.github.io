@@ -640,6 +640,7 @@ coursework: true
     \Bigr].
   \end{aligned}
   \]
+  </div>
 
   </section>
 </div>
