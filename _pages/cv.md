@@ -10,12 +10,12 @@ permalink: /cv/
 
 ### Education
 
-**M.S. in Physics**
-Huazhong University of Science and Technology, Wuhan, China
+**M.S. in Physics**<br>
+Huazhong University of Science and Technology, Wuhan, China<br>
 Sep 2025 – Present
 
-**B.S. in Physics**
-Nanjing Normal University, Nanjing, China
+**B.S. in Physics**<br>
+Nanjing Normal University, Nanjing, China<br>
 Sep 2019 – Jun 2023
 
 </div>
