@@ -23,7 +23,7 @@ permalink: /research/
 
 Quantum error correction is essential for scalable quantum computation, as quantum systems are inherently vulnerable to noise. While surface codes have long been a leading approach to fault-tolerant quantum computing, their considerable qubit overhead has motivated the development of more resource-efficient alternatives.
 
-My research focuses on **quantum low-density parity-check (qLDPC) codes**. In the stabilizer framework, qLDPC codes are characterized by sparse check structures, where each stabilizer acts on only a constant number of qubits and each qubit participates in only a constant number of stabilizer checks. I am particularly interested in their theoretical properties, fault-tolerant implementation, and potential advantages for scalable quantum computation.
+My research focuses on **quantum Low-Density Parity-Check (qLDPC) codes**. In the stabilizer framework, qLDPC codes are characterized by sparse check structures, where each stabilizer acts on only a constant number of qubits and each qubit participates in only a constant number of stabilizer checks. I am particularly interested in their theoretical properties, fault-tolerant implementation, and potential advantages for scalable quantum computation.
 
 ### Superconducting Quantum Circuits
 
