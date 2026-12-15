@@ -21,14 +21,14 @@ permalink: /research/
 
 ### Quantum Error Correction
 
-Quantum error correction is essential for scalable quantum computation, as quantum systems are inherently vulnerable to noise. While surface codes have long been a leading approach to fault-tolerant quantum computing, their considerable qubit overhead has motivated the development of more resource-efficient alternatives.
+Quantum error correction is essential for scalable quantum computation, as quantum systems are inherently vulnerable to noise. By encoding quantum information redundantly across multiple physical qubits, we can protect it against errors. The surface code has long been a leading approach to quantum error correction owing to its topological protection. More recently, quantum low-Density-parity-check (qLDPC) codes have attracted growing research interest. 
 
-My research focuses on **quantum Low-Density Parity-Check (qLDPC) codes**. In the stabilizer framework, qLDPC codes are characterized by sparse check structures, where each stabilizer acts on only a constant number of qubits and each qubit participates in only a constant number of stabilizer checks. I am particularly interested in their theoretical properties, fault-tolerant implementation, and potential advantages for scalable quantum computation.
+My research focuses on the theoretical properties of these codes and their applications to fault-tolerant quantum computing. More broadly, i remain curious about the connections between quantum error correction and quantum many-body, quantum metrology, and the theory of open quantum systems.
 
 ### Superconducting Quantum Circuits
 
-**Superconducting quantum circuits** are one of the leading hardware platforms for quantum computing.
+Superconducting quantum circuits are one of the leading hardware platforms for quantum computing. In this setting, dual-rail, cat, and Gottesman-Kitaev-Preskill (GKP) encodings offer different approaches to suppressing, detecting, or correcting physical errors.
 
-My current research investigates quantum error correction in superconducting architectures, with particular emphasis on the interplay between qLDPC codes and realistic hardware constraints. Topics of interest include qubit connectivity, circuit-level noise, and the practical implementation of fault-tolerant error-correction protocols.
+My current research investigates concatenated schemes that combine these inner encodings with outer quantum error correcting codes, as well as the associated fault-tolerant protocols and decoding methods.
 
 </div>
