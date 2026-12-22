@@ -644,7 +644,7 @@ coursework: true
 
   <h3>作业十四</h3>
 
-  <p>1. 已知
+  <p>已知</p>
   <div class="aqm-equation">
   \[
   \begin{aligned}
