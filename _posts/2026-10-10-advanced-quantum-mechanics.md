@@ -646,7 +646,7 @@ coursework: true
 
   <p>1. 已知\(H = \frac{p^2}{2m} - \frac{\alpha}{r}\)，\(\vec{M} = \frac{1}{2m} (\vec{P} \times \vec{L} - \vec{L} \times \vec{P})\)，利用\(L \times P = -P \times L + 2i\hbar P\)，记\(A = P \times L - i\hbar P\)，\(n = \frac{\vec{r}}{r}\)，得\(M = \frac{\vec{A}}{m} - \alpha \vec{n}\)。证明：</p>
 
-  <p>（1）[M,H] = 0,</p>
+  <p>（1）\([M,H] = 0\),</p>
 
   <p>（2）\(M \cdot L = L \cdot M = 0\),</p>
 
