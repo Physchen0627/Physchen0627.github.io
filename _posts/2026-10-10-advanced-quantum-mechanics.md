@@ -642,6 +642,18 @@ coursework: true
   \]
   </div>
 
+  <h3>作业十四</h3>
+
+  <p>1. 已知\(H = \frac{p^2}{2m} - \frac{\alpha}{r}\)，\(\vec{M} = \frac{1}{2m} (\vec{P} \times \vec{L} - \vec{L} \times \vec{P})\)，利用\(L \times P = -P \times L + 2i\hbar P\)，记\(A = P \times L - i\hbar P\)，\(n = \frac{\vec{r}}{r}\)，得\(M = \frac{\vec{A}}{m} - \alpha \vec{n}\)。证明：</p>
+
+  <p>（1）[M,H] = 0</p>
+
+  <p>（2）\(M \cdot L = L \cdot M = 0\)</p>
+
+  <p>（3）\(M^2 = \frac{2}{m}H(L^2 + \hbar^{2}) + \alpha^{2}\)</p>
+
+  <p>（4）[M_{i},M_{j}] = -\frac{2i\hbar}{m}\varepsilon_{ijk}HL_{k}</p>
+
   </section>
 </div>
 
