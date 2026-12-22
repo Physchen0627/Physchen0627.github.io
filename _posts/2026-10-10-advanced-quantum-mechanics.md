@@ -664,7 +664,15 @@ coursework: true
   \end{aligned}
   \]
   </div>
-  <p>得\(M = \frac{\vec{A}}{m} - \alpha \vec{n}\)。证明：</p>
+  <p>得</p>                      
+  <div class="aqm-equation">
+  \[
+  \begin{aligned}
+    M = \frac{\vec{A}}{m} - \alpha \vec{n}
+  \end{aligned}
+  \]
+  </div>
+  <p>证明：</p>
 
   <p>（1）\([M,H] = 0\),</p>
 
