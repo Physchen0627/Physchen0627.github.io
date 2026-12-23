@@ -5,8 +5,6 @@ sitemap: false
 permalink: /
 ---
 
-<div class="section-card">
-
 <img src="{{ site.url }}{{ site.baseurl }}/images/{{ site.photo }}"
      alt="{{ site.name }}"
      style="max-width: 260px; width: 100%; height: auto; margin-bottom: 1.5rem;">
