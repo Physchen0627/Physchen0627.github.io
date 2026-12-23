@@ -11,25 +11,21 @@
   const superposition = figure.querySelector('.bloch-superposition');
   const [alpha, beta] = superposition.querySelectorAll('span');
   const exact = figure.querySelector('.bloch-exact');
-  const radius = surface.ry.baseVal.value;
+  const [expression, denominator] = exact.children;
+  const radius = surface.r.baseVal.value;
   const degrees = 180 / Math.PI;
 
-  // Cabinet projection: x points right, z up, y recedes at 45° at half scale.
-  // The line of sight is parallel to (a, -1, a). SVG y increases downward.
-  const a = Math.SQRT1_2 / 2;
-  const norm2 = 1 + 2 * a * a;
+  // Diagram coordinates: +Y right, +Z up, +X towards us and down-left.
+  // Normalize after the shear to keep the outline circular and the YZ rim fixed.
+  const flattening = 0.29;
+  const left = 0.37;
+  const down = flattening * Math.sqrt(1 - left * left);
+  const depth = Math.sqrt(1 - left * left - down * down);
   function project(x, y, z) {
-    return {
-      x, y, z,
-      u: x + a * y,
-      v: -z - a * y,
-      farSide: a * (x + z) - y < 0
-    };
-  }
-
-  // Squared distance from the origin to the viewing ray through (u, v).
-  function distance2(u, v) {
-    return u * u + v * v - (a * (u - v)) ** 2 / norm2;
+    const u = y - left * x;
+    const v = down * x - z;
+    const length = Math.hypot(u, v, depth * x);
+    return { x, y, z, u: u / length, v: v / length, farSide: x < 0 };
   }
 
   function position(line, dot, u, v) {
@@ -39,22 +35,25 @@
     dot.setAttribute('cy', v * radius);
   }
 
-  // Project the unit circle z = 0. Its visible half ends where y = a*x.
-  surface.setAttribute('rx', radius * Math.sqrt(norm2));
-  const equator = svg.querySelector('.bloch-equator');
-  equator.setAttribute('transform', `matrix(1 0 ${a} ${-a} 0 0)`);
-  const edge = radius / Math.hypot(1, a);
-  equator.querySelectorAll('path').forEach((arc, sweep) => {
-    arc.setAttribute('d', `M${edge} ${a * edge} A${radius} ${radius} 0 0 ${sweep} ${-edge} ${-a * edge}`);
+  // On z = 0 the projection satisfies u² + (v / flattening)² = 1.
+  svg.querySelectorAll('.bloch-equator path').forEach((arc, sweep) => {
+    arc.setAttribute('d', `M${-radius} 0 A${radius} ${radius * flattening} 0 0 ${sweep} ${radius} 0`);
   });
   const axes = Array.from(svg.querySelectorAll('[data-axis]'), group => {
     const axis = project(...group.dataset.axis.split(' ').map(Number));
-    position(group.querySelector('line'), group.querySelector('circle'), axis.u, axis.v);
-    group.classList.toggle('far-side', axis.farSide);
+    const [line, arrow] = group.querySelectorAll('line');
+    position(line, group.querySelector('circle'), axis.u, axis.v);
+    // Keep the state target on the sphere, separate from the direction arrow.
+    const tip = axis.farSide ? 0.6 : 1.14;
+    const scale = tip * radius / Math.hypot(axis.u, axis.v);
+    arrow.setAttribute('x1', axis.u * radius);
+    arrow.setAttribute('y1', axis.v * radius);
+    arrow.setAttribute('x2', axis.u * scale);
+    arrow.setAttribute('y2', axis.v * scale);
+    group.classList.toggle('negative', axis.x + axis.y + axis.z < 0);
     const ket = group.querySelector('text').textContent;
     const sign = axis.x + axis.y > 0 ? '+' : '−';
-    const formula = axis.z ? `|ψ⟩ = ${ket}`
-      : `${ket} = (|0⟩ ${sign} ${axis.y ? 'i' : ''}|1⟩)/√2`;
+    const formula = axis.z ? null : `${ket} = (|0⟩ ${sign} ${axis.y ? 'i' : ''}|1⟩)`;
     return { ...axis, group, formula };
   });
   let snapped = null;
@@ -73,12 +72,14 @@
     const equatorial = Math.hypot(x, y);
     const polar = Math.atan2(equatorial, z);
     display(theta, (polar * degrees).toFixed(2) + '°');
-    const longitude = Math.round(Math.atan2(y, x) * degrees * 100) / 100;
-    // The azimuth is undefined at either pole.
-    display(phi, equatorial < 1e-6 ? '—' : ((longitude + 360) % 360).toFixed(2) + '°');
-    if (!formula && equatorial < 1e-6) formula = z > 0 ? '|ψ⟩ = |0⟩' : '|ψ⟩ = |1⟩';
+    // At either pole the azimuth is arbitrary. Choose zero for display.
+    const pole = equatorial < 1e-6;
+    const longitude = pole ? 0 : Math.round(Math.atan2(y, x) * degrees * 100) / 100;
+    display(phi, ((longitude + 360) % 360).toFixed(2) + '°');
+    if (pole) formula = z > 0 ? '|ψ⟩ = |0⟩' : '|ψ⟩ = |1⟩';
     if (formula) {
-      exact.textContent = formula;
+      expression.textContent = formula;
+      denominator.hidden = pole;
       exact.hidden = false;
       superposition.hidden = true;
     } else {
@@ -91,10 +92,10 @@
     }
   }
 
-  // Initial state: θ = 45°, φ = 240°.
+  // Initial state: θ = 45°, φ = 330°.
   const initial = project(
-    Math.SQRT1_2 * Math.cos(240 / degrees),
-    Math.SQRT1_2 * Math.sin(240 / degrees),
+    Math.SQRT1_2 * Math.cos(330 / degrees),
+    Math.SQRT1_2 * Math.sin(330 / degrees),
     Math.SQRT1_2
   );
   draw(initial);
@@ -112,10 +113,12 @@
 
   function update(u, v, farSide) {
     snapTo(null);
-    // Intersect (u - a*y, y, -v - a*y) with the unit sphere.
-    const offset = Math.sqrt(Math.max(0, 1 - distance2(u, v)) / norm2);
-    const y = a * (u - v) / norm2 + (farSide ? offset : -offset);
-    draw({ u, v, farSide, x: u - a * y, y, z: -v - a * y });
+    // Lift the pointer onto the selected hemisphere and undo the shear.
+    const x = (farSide ? -1 : 1) * Math.sqrt(Math.max(0, 1 - u * u - v * v)) / depth;
+    const y = u + left * x;
+    const z = down * x - v;
+    const length = Math.hypot(x, y, z);
+    draw({ u, v, farSide: x < 0, x: x / length, y: y / length, z: z / length });
   }
 
   // Consume only the newest sample for each paint. Read geometry before any writes.
@@ -135,7 +138,7 @@
       Math.hypot(u - axis.u, v - axis.v) * radius * matrix.a <= reach + (axis === snapped ? 4 : 0)
     );
     if (target) return snapTo(target);
-    const distance = Math.sqrt(distance2(u, v));
+    const distance = Math.hypot(u, v);
     if (distance > 1 + 1e-6) return;
     const scale = Math.max(1, distance);
     update(u / scale, v / scale, latest.shiftKey);
@@ -167,7 +170,7 @@
       cancelAnimationFrame(frame);
       frame = null;
     }
-    const scale = Math.max(1, Math.sqrt(distance2(u, v)));
+    const scale = Math.max(1, Math.hypot(u, v));
     update(u / scale, v / scale, event.shiftKey && event.key !== 'Home');
   });
 })();

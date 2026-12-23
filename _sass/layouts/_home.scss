@@ -78,13 +78,16 @@
       opacity: 0.75;
     }
 
-    .far-side line {
-      stroke-dasharray: 4 4;
-      opacity: 0.5;
+    line:last-of-type {
+      marker-end: url(#bloch-arrow);
     }
 
-    .far-side circle { opacity: 0.7; }
-    .snapped line, .snapped circle { visibility: hidden; }
+    .negative line {
+      stroke-dasharray: 4 4;
+      opacity: 0.65;
+    }
+
+    .snapped line:first-of-type, .snapped circle { visibility: hidden; }
     .snapped text { font-weight: 700; }
   }
 
@@ -112,6 +115,11 @@
     font-size: 1rem;
     line-height: 1.8rem;
     font-variant-numeric: tabular-nums;
+
+    math {
+      font-family: 'Cambria Math', 'STIX Two Math', math;
+      margin-inline-start: 0.1em;
+    }
   }
 
   .bloch-angles span {
