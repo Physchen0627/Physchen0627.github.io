@@ -1,32 +1,35 @@
 <figure class="bloch">
-  <svg viewBox="-140 -138 280 276" tabindex="0" role="group"
+  <svg viewBox="-148 -142 296 284" tabindex="0" role="group"
        aria-label="Interactive Bloch sphere" aria-describedby="bloch-help bloch-coordinates">
-    <desc id="bloch-help">Move or drag near any of the six axis points to snap to it. Hold Alt to move freely or Shift to explore the far side. Use the arrow keys for fine adjustments. Press Home to reset.</desc>
-    <g fill="none" stroke="currentColor" stroke-width="1.4">
-      <circle r="100"/>
-      <path class="bloch-equator" d="M-100 0 A100 50 0 0 1 100 0" stroke-dasharray="4 5" opacity=".55"/>
-      <path class="bloch-equator" d="M-100 0 A100 50 0 0 0 100 0" opacity=".8"/>
+    <desc id="bloch-help">Move or drag near a dot to select a Pauli eigenstate. Hold Alt to move freely or Shift for the far side. Use the arrow keys to adjust or Home to reset.</desc>
+    <ellipse class="bloch-surface" rx="111.8034" ry="100" transform="rotate(-45)"
+             fill="transparent" stroke="currentColor" stroke-width="1.4"/>
+    <g class="bloch-equator" fill="none" stroke="currentColor" stroke-width="1.1">
+      <path vector-effect="non-scaling-stroke" opacity=".8"/>
+      <path vector-effect="non-scaling-stroke" stroke-dasharray="3 4" opacity=".55"/>
     </g>
-    <g class="bloch-axes" text-anchor="middle" fill="currentColor" font-size="18">
-      <g data-axis="1 0 0"><line/><circle r="3.6"/><text x="-108" y="60">+x</text></g>
-      <g data-axis="-1 0 0"><line/><circle r="3.6"/><text x="108" y="-48">−x</text></g>
-      <g data-axis="0 1 0"><line/><circle r="3.6"/><text x="108" y="60">+y</text></g>
-      <g data-axis="0 -1 0"><line/><circle r="3.6"/><text x="-108" y="-48">−y</text></g>
-      <g data-axis="0 0 1"><line/><circle r="3.6"/><text y="-115">|0⟩</text></g>
-      <g data-axis="0 0 -1"><line/><circle r="3.6"/><text y="126">|1⟩</text></g>
+    <g class="bloch-axes" text-anchor="middle" fill="currentColor" font-size="20">
+      <g data-axis="1 0 0"><line/><circle r="3.6"/><text x="126" y="6">|+⟩</text></g>
+      <g data-axis="-1 0 0"><line/><circle r="3.6"/><text x="-126" y="6">|−⟩</text></g>
+      <g data-axis="0 1 0"><line/><circle r="3.6"/><text x="94" y="-88">|i⟩</text></g>
+      <g data-axis="0 -1 0"><line/><circle r="3.6"/><text x="-94" y="100">|−i⟩</text></g>
+      <g data-axis="0 0 1"><line/><circle r="3.6"/><text y="-117">|0⟩</text></g>
+      <g data-axis="0 0 -1"><line/><circle r="3.6"/><text y="129">|1⟩</text></g>
     </g>
 
     <g class="bloch-state">
-      <line x2="35.355" y2="-30.619" stroke="currentColor" stroke-width="2.4"/>
+      <line stroke="currentColor" stroke-width="2.4"/>
       <circle r="2.8" fill="currentColor"/>
-      <circle class="bloch-point" cx="35.355" cy="-30.619" r="6.5" fill="currentColor"
+      <circle class="bloch-point" r="6" fill="currentColor"
               stroke="currentColor" stroke-opacity=".14" stroke-width="9"/>
     </g>
-    <circle class="bloch-surface" r="100" fill="transparent"/>
   </svg>
   <figcaption id="bloch-coordinates">
-    <div class="bloch-angles"><i>θ</i> = <span>45.00°</span> <i>φ</i> = <span>75.00°</span></div>
-    <div class="bloch-vector"><i>x</i> <span>0.183</span> <i>y</i> <span>0.683</span> <i>z</i> <span>0.707</span></div>
+    <div class="bloch-ket">
+      <span class="bloch-superposition">|ψ⟩ ≈ <span>0.924</span>|0⟩ + <span>0.383</span><i>e</i><sup>iφ</sup>|1⟩</span>
+      <span class="bloch-exact" hidden></span>
+    </div>
+    <div class="bloch-angles"><i>θ</i> = <span>45.00°</span> <i>φ</i> = <span>240.00°</span></div>
   </figcaption>
 </figure>
-<script src="{{ '/assets/js/bloch-sphere.js' | relative_url }}?v=axes" defer></script>
+<script src="{{ '/assets/js/bloch-sphere.js' | relative_url }}?v=kets" defer></script>

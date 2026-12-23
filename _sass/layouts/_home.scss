@@ -36,7 +36,7 @@
       top: 50%;
       margin-top: 0;
       // Align the center of the sphere with the bio, excluding the caption.
-      transform: translateY(calc(-50% + 1.5rem));
+      transform: translateY(calc(-50% + 1.75rem));
     }
   }
 }
@@ -88,7 +88,7 @@
     .snapped text { font-weight: 700; }
   }
 
-  .bloch-state, .bloch-angles, .bloch-axes .snapped {
+  .bloch-state, .bloch-ket, .bloch-axes .snapped {
     color: var(--accent);
 
     [data-bs-theme="dark"] & {
@@ -104,20 +104,25 @@
     white-space: nowrap;
   }
 
-  span {
+  .bloch-ket, .bloch-axes text {
+    font-family: 'Cambria Math', 'STIX Two Math', 'Source Serif 4', Georgia, serif;
+  }
+
+  .bloch-ket {
+    font-size: 1rem;
+    line-height: 1.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bloch-angles span {
     display: inline-block;
     width: 7ch;
     text-align: right;
-    font: 0.8125rem 'JetBrains Mono', monospace;
+    font: 0.75rem 'JetBrains Mono', monospace;
   }
 
-  i:not(:first-child) {
+  .bloch-angles i:not(:first-child) {
     margin-left: 0.75rem;
-  }
-
-  .bloch-vector span {
-    width: 6ch;
-    font-size: 0.75rem;
   }
 
   @media (max-width: 47.99rem) {

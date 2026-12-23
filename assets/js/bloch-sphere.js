@@ -7,21 +7,29 @@
   const state = svg.querySelector('.bloch-state');
   const point = state.querySelector('.bloch-point');
   const vector = state.querySelector('line');
-  const [theta, phi, xValue, yValue, zValue] = figure.querySelectorAll('figcaption span');
-  const radius = surface.r.baseVal.value;
-  // Look down 30° from halfway between +x and +y. SVG y increases downward.
-  const sinTilt = 0.5;
-  const cosTilt = Math.sqrt(1 - sinTilt ** 2);
+  const [theta, phi] = figure.querySelectorAll('.bloch-angles span');
+  const superposition = figure.querySelector('.bloch-superposition');
+  const [alpha, beta] = superposition.querySelectorAll('span');
+  const exact = figure.querySelector('.bloch-exact');
+  const radius = surface.ry.baseVal.value;
   const degrees = 180 / Math.PI;
 
+  // Cabinet projection: x points right, z up, y recedes at 45° at half scale.
+  // The line of sight is parallel to (a, -1, a). SVG y increases downward.
+  const a = Math.SQRT1_2 / 2;
+  const norm2 = 1 + 2 * a * a;
   function project(x, y, z) {
-    const radial = (x + y) * Math.SQRT1_2;
     return {
       x, y, z,
-      u: (y - x) * Math.SQRT1_2,
-      v: radial * sinTilt - z * cosTilt,
-      farSide: radial * cosTilt + z * sinTilt < 0
+      u: x + a * y,
+      v: -z - a * y,
+      farSide: a * (x + z) - y < 0
     };
+  }
+
+  // Squared distance from the origin to the viewing ray through (u, v).
+  function distance2(u, v) {
+    return u * u + v * v - (a * (u - v)) ** 2 / norm2;
   }
 
   function position(line, dot, u, v) {
@@ -31,15 +39,23 @@
     dot.setAttribute('cy', v * radius);
   }
 
-  // Project the equator and all six unit vectors in the same frame.
-  svg.querySelectorAll('.bloch-equator').forEach((arc, i) => {
-    arc.setAttribute('d', `M${-radius} 0 A${radius} ${radius * sinTilt} 0 0 ${1 - i} ${radius} 0`);
+  // Project the unit circle z = 0. Its visible half ends where y = a*x.
+  surface.setAttribute('rx', radius * Math.sqrt(norm2));
+  const equator = svg.querySelector('.bloch-equator');
+  equator.setAttribute('transform', `matrix(1 0 ${a} ${-a} 0 0)`);
+  const edge = radius / Math.hypot(1, a);
+  equator.querySelectorAll('path').forEach((arc, sweep) => {
+    arc.setAttribute('d', `M${edge} ${a * edge} A${radius} ${radius} 0 0 ${sweep} ${-edge} ${-a * edge}`);
   });
   const axes = Array.from(svg.querySelectorAll('[data-axis]'), group => {
     const axis = project(...group.dataset.axis.split(' ').map(Number));
     position(group.querySelector('line'), group.querySelector('circle'), axis.u, axis.v);
     group.classList.toggle('far-side', axis.farSide);
-    return { ...axis, group };
+    const ket = group.querySelector('text').textContent;
+    const sign = axis.x + axis.y > 0 ? '+' : '−';
+    const formula = axis.z ? `|ψ⟩ = ${ket}`
+      : `${ket} = (|0⟩ ${sign} ${axis.y ? 'i' : ''}|1⟩)/√2`;
+    return { ...axis, group, formula };
   });
   let snapped = null;
 
@@ -47,11 +63,7 @@
     if (element.firstChild.data !== text) element.firstChild.data = text;
   }
 
-  function component(value) {
-    return (Math.abs(value) < 0.0005 ? 0 : value).toFixed(3);
-  }
-
-  function draw({ x, y, z, u, v, farSide }) {
+  function draw({ x, y, z, u, v, farSide, formula }) {
     position(vector, point, u, v);
     if (farSide !== vector.hasAttribute('stroke-dasharray')) {
       if (farSide) vector.setAttribute('stroke-dasharray', '6 4');
@@ -59,19 +71,30 @@
     }
 
     const equatorial = Math.hypot(x, y);
-    display(theta, (Math.atan2(equatorial, z) * degrees).toFixed(2) + '°');
+    const polar = Math.atan2(equatorial, z);
+    display(theta, (polar * degrees).toFixed(2) + '°');
     const longitude = Math.round(Math.atan2(y, x) * degrees * 100) / 100;
     // The azimuth is undefined at either pole.
     display(phi, equatorial < 1e-6 ? '—' : ((longitude + 360) % 360).toFixed(2) + '°');
-    display(xValue, component(x));
-    display(yValue, component(y));
-    display(zValue, component(z));
+    if (!formula && equatorial < 1e-6) formula = z > 0 ? '|ψ⟩ = |0⟩' : '|ψ⟩ = |1⟩';
+    if (formula) {
+      exact.textContent = formula;
+      exact.hidden = false;
+      superposition.hidden = true;
+    } else {
+      if (!exact.hidden) {
+        exact.hidden = true;
+        superposition.hidden = false;
+      }
+      display(alpha, Math.cos(polar / 2).toFixed(3));
+      display(beta, Math.sin(polar / 2).toFixed(3));
+    }
   }
 
-  // Initial state: θ = 45°, φ = 75°.
+  // Initial state: θ = 45°, φ = 240°.
   const initial = project(
-    Math.SQRT1_2 * Math.cos(75 / degrees),
-    Math.SQRT1_2 * Math.sin(75 / degrees),
+    Math.SQRT1_2 * Math.cos(240 / degrees),
+    Math.SQRT1_2 * Math.sin(240 / degrees),
     Math.SQRT1_2
   );
   draw(initial);
@@ -89,14 +112,10 @@
 
   function update(u, v, farSide) {
     snapTo(null);
-    const depth = (farSide ? -1 : 1) * Math.sqrt(Math.max(0, 1 - u * u - v * v));
-    const radial = depth * cosTilt + v * sinTilt;
-    draw({
-      u, v, farSide,
-      x: (radial - u) * Math.SQRT1_2,
-      y: (radial + u) * Math.SQRT1_2,
-      z: depth * sinTilt - v * cosTilt
-    });
+    // Intersect (u - a*y, y, -v - a*y) with the unit sphere.
+    const offset = Math.sqrt(Math.max(0, 1 - distance2(u, v)) / norm2);
+    const y = a * (u - v) / norm2 + (farSide ? offset : -offset);
+    draw({ u, v, farSide, x: u - a * y, y, z: -v - a * y });
   }
 
   // Consume only the newest sample for each paint. Read geometry before any writes.
@@ -105,16 +124,18 @@
 
   function renderPointer() {
     frame = null;
-    const rect = surface.getBoundingClientRect();
-    const u = 2 * (latest.clientX - rect.left) / rect.width - 1;
-    const v = 2 * (latest.clientY - rect.top) / rect.height - 1;
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const local = new DOMPoint(latest.clientX, latest.clientY).matrixTransform(matrix.inverse());
+    const u = local.x / radius;
+    const v = local.y / radius;
     // A wider release zone prevents flicker at the edge of a snap.
     const reach = latest.pointerType === 'touch' ? 12 : 8;
     const target = !latest.altKey && axes.find(axis =>
-      Math.hypot(u - axis.u, v - axis.v) * rect.width / 2 <= reach + (axis === snapped ? 4 : 0)
+      Math.hypot(u - axis.u, v - axis.v) * radius * matrix.a <= reach + (axis === snapped ? 4 : 0)
     );
     if (target) return snapTo(target);
-    const distance = Math.hypot(u, v);
+    const distance = Math.sqrt(distance2(u, v));
     if (distance > 1 + 1e-6) return;
     const scale = Math.max(1, distance);
     update(u / scale, v / scale, latest.shiftKey);
@@ -146,7 +167,7 @@
       cancelAnimationFrame(frame);
       frame = null;
     }
-    const scale = Math.max(1, Math.hypot(u, v));
+    const scale = Math.max(1, Math.sqrt(distance2(u, v)));
     update(u / scale, v / scale, event.shiftKey && event.key !== 'Home');
   });
 })();
