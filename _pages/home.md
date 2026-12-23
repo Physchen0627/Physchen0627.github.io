@@ -5,9 +5,10 @@ sitemap: false
 permalink: /
 ---
 
-<img src="{{ site.url }}{{ site.baseurl }}/images/{{ site.photo }}"
-     alt="{{ site.name }}"
-     style="max-width: 260px; width: 100%; height: auto; margin-bottom: 1.5rem;">
+<div class="home-visuals" markdown="0">
+  <img src="{{ site.url }}{{ site.baseurl }}/images/{{ site.photo }}" alt="{{ site.name }}">
+  {% include bloch-sphere.html %}
+</div>
 
 I am a Master's student in Physics at Huazhong University of Science and Technology.<br> 
 My research interests lie in **theoretical physics** and **quantum computing**, with a particular focus on **quantum error correction in superconducting quantum circuits**.<br>

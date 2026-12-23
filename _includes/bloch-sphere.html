@@ -1,0 +1,44 @@
+<figure class="bloch">
+  <svg viewBox="-140 -138 280 276" tabindex="0" role="group"
+       aria-label="Interactive Bloch sphere" aria-describedby="bloch-help bloch-coordinates">
+    <desc id="bloch-help">Move the pointer, drag a finger or use the arrow keys. Hold Shift while moving to explore the far side. Press Home to reset.</desc>
+    <defs>
+      <marker id="bloch-arrow" viewBox="0 0 8 8" refX="7" refY="4"
+              markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 8 4 0 8 2 4Z" fill="currentColor"/>
+      </marker>
+    </defs>
+
+    <g fill="none" stroke="currentColor" stroke-width="1.4">
+      <circle r="100"/>
+      <path d="M-100 0 A100 33.333 0 0 1 100 0" stroke-dasharray="4 5" opacity=".5"/>
+      <path d="M-100 0 A100 33.333 0 0 0 100 0" opacity=".8"/>
+      <g stroke-width="1.25" marker-end="url(#bloch-arrow)" opacity=".8">
+        <path d="M0 100 V-111"/>
+        <path d="M0 0 -97 56"/>
+        <path d="M0 0 112 21.55"/>
+      </g>
+    </g>
+    <g text-anchor="middle" fill="currentColor" font-size="19">
+      <text y="-119">|0⟩</text>
+      <text y="126">|1⟩</text>
+      <text x="-110" y="68" font-style="italic">x</text>
+      <text x="124" y="29" font-style="italic">y</text>
+    </g>
+
+    <g class="bloch-state">
+      <path d="M0 0 50 16.667 V-50" fill="none" stroke="currentColor"
+            stroke-dasharray="3 4" stroke-width="1.4" opacity=".65"/>
+      <line x2="50" y2="-50" stroke="currentColor" stroke-width="2.4"/>
+      <circle r="2.8" fill="currentColor"/>
+      <circle class="bloch-point" cx="50" cy="-50" r="6.5" fill="currentColor"
+              stroke="currentColor" stroke-opacity=".14" stroke-width="9"/>
+    </g>
+    <circle class="bloch-surface" r="100" fill="transparent"/>
+  </svg>
+  <figcaption id="bloch-coordinates">
+    <div class="bloch-angles"><i>θ</i> = <span>45.0°</span> <i>φ</i> = <span>75.0°</span></div>
+    <div class="bloch-vector"><i>x</i> <span>0.18</span> <i>y</i> <span>0.68</span> <i>z</i> <span>0.71</span></div>
+  </figcaption>
+</figure>
+<script src="{{ '/assets/js/bloch-sphere.js' | relative_url }}" defer></script>

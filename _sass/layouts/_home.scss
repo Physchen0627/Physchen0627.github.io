@@ -2,6 +2,88 @@
 // Home page — two-column grid, editorial feel
 // =============================================================
 
+.home-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(14rem, 1fr);
+  gap: var(--space-8);
+  align-items: center;
+  justify-items: center;
+  margin-bottom: var(--space-6);
+
+  img {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  @media (max-width: 36rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(9.5rem, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+.bloch {
+  margin: 0;
+  width: min(100%, 14rem);
+  color: var(--text-secondary);
+  text-align: center;
+  font-family: 'Source Serif 4', Georgia, serif;
+
+  svg {
+    display: block;
+    width: 100%;
+    margin: 0 auto var(--space-1);
+    user-select: none;
+    touch-action: pinch-zoom;
+  }
+
+  svg:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 50%;
+  }
+
+  .bloch-surface {
+    cursor: crosshair;
+  }
+
+  .bloch-state, .bloch-angles {
+    color: var(--accent);
+
+    [data-bs-theme="dark"] & {
+      color: #3dbaa8;
+    }
+  }
+
+  figcaption {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  span {
+    display: inline-block;
+    width: 6ch;
+    font: 0.8125rem 'JetBrains Mono', monospace;
+  }
+
+  i:not(:first-child) {
+    margin-left: 0.75rem;
+  }
+
+  .bloch-vector span {
+    width: 5ch;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 26rem) {
+    text { font-size: 21px; }
+    figcaption { font-size: 0.875rem; }
+    i:not(:first-child) { margin-left: 0.25rem; }
+    span { font-size: 0.75rem; }
+    .bloch-vector span { font-size: 0.6875rem; }
+  }
+}
+
 .home-grid {
   display: grid;
   grid-template-columns: 1fr 340px;
