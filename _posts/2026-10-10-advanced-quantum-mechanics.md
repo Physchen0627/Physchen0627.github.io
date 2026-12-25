@@ -1,5 +1,5 @@
 ---
-layout: gridlay
+layout: coursework
 title: "Advanced Quantum Mechanics, Autumn 2026"
 permalink: /blogs/2026-autumn-advanced-quantum-mechanics/
 coursework: true
