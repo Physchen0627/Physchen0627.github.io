@@ -158,7 +158,7 @@
         }
       });
     }, {
-      threshold: 0.1,
+      // Long galleries can be taller than ten viewports. Reveal on first entry.
       rootMargin: '0px 0px -40px 0px'
     });
 
