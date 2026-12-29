@@ -2,6 +2,16 @@
 layout: null
 ---
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="{{ site.accent_color | default: '#1a7a6d' }}"/>
-  <text x="32" y="44" font-family="Georgia,serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">{{ site.name | truncate: 1, "" }}{{ site.name | split: " " | last | truncate: 1, "" }}</text>
+  <title>Bloch sphere</title>
+  <circle cx="32" cy="32" r="32" fill="{{ site.accent_color | default: '#1a7a6d' | escape }}"/>
+  <g fill="none" stroke="#abf2dc">
+    <path d="M32 0v64" stroke-width="2.2" opacity=".66"/>
+    <path d="M3 32a29 10 0 0 1 58 0" stroke-width="2.4" opacity=".72"
+          stroke-dasharray="6 4.8 6 4.8 6 19 5 3.5 5 10" stroke-dashoffset="-2.5"/>
+    <path d="M3 32a29 10 0 0 0 58 0" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(32 32) rotate(39)" fill="#f8fff9">
+    <path d="M-2.3 0v-15.5h-4.2L0-27.5l6.5 12H2.3V0Z"/>
+    <circle r="3.35"/>
+  </g>
 </svg>

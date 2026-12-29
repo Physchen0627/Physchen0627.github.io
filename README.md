@@ -240,7 +240,7 @@ __Using this template? Share your site and I'll add it here!__
 - **Warm parchment palette** with subtle noise texture for depth, not flat generic whites
 - **Dark mode** — toggle in navbar, auto-detects system preference, persists across visits
 - **Frosted glass navbar** with backdrop blur, active page indicator, and scroll shadow
-- **Dynamic SVG favicon** — auto-generated from your initials + accent color
+- **Bloch sphere favicon** — the navigation bar and SVG icon use the site accent color, with a multi-size ICO for older browsers.
 - **Responsive** — CSS Grid layouts that adapt from desktop to tablet to mobile
 
 ### Interactions
