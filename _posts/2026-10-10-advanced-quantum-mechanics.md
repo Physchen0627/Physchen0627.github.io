@@ -1,6 +1,6 @@
 ---
 layout: coursework
-title: "Teaching Assistant, Advanced Quantum Mechanics, Autumn 2026"
+title: "TA, Advanced Quantum Mechanics, Autumn 2026"
 permalink: /blogs/2026-autumn-advanced-quantum-mechanics/
 coursework: true
 ---
