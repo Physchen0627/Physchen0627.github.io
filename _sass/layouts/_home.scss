@@ -121,6 +121,17 @@ html[data-bs-theme="dark"]:has(.home-page) {
     overflow-wrap: anywhere;
   }
 
+  // Keep the row clickable, but paint its animated underline only under the address.
+  > a {
+    background-image: none;
+
+    .address {
+      justify-self: start;
+      background: linear-gradient(var(--accent), var(--accent)) left bottom no-repeat;
+      background-size: inherit;
+    }
+  }
+
   [aria-disabled="true"] { color: var(--text-muted); }
 
   a:focus-visible {
