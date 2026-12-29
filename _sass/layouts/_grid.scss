@@ -5,7 +5,7 @@
 .grid-auto {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 // Center short pages together with their footer. Longer pages grow naturally.
