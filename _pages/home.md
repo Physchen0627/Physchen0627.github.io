@@ -1,5 +1,6 @@
 ---
 title: "Home"
+location: "Wuhan, Hubei, China"
 layout: homelay
 sitemap: false
 permalink: /

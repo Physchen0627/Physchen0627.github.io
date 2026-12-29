@@ -7,36 +7,14 @@ layout: default
     <img class="home-portrait" src="{{ site.url }}{{ site.baseurl }}/images/{{ site.photo | escape }}" alt="{{ site.name | escape }}">
     <div>
       <h1 class="home-hero">{{ site.name | escape }}</h1>
-      <nav class="home-links" aria-label="Contact and profiles">
-        {% assign scholar_url = site.links.google_scholar | strip %}
-        {% capture scholar_label -%}
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="m1.5 9 10.5-5 10.5 5L12 14zM5.5 11v5.3q6.5 5.3 13 0V11M22.5 9v7"/>
-          </svg>Google Scholar
-        {%- endcapture %}
-        {% if scholar_url != "" %}
-          <a href="{{ scholar_url | escape }}">{{ scholar_label }}</a>
-        {% else %}
-          <span role="link" aria-disabled="true" title="Google Scholar profile not linked">{{ scholar_label }}</span>
-        {% endif %}
-        <a href="mailto:{{ site.email | escape }}">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <rect x="2" y="4.5" width="20" height="15" rx="2.6"/>
-            <path d="m3 6 9 7 9-7"/>
-          </svg>Email
-        </a>
-        <a href="{{ site.links.orcid | escape }}">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M7.8 10v6m0-9v.5m3.2.6h2.4c5 0 5 7.9 0 7.9H11Z"/>
-          </svg>ORCID
-        </a>
-        <a href="{{ site.links.github | escape }}">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="m9 15 6-6M10.5 6l1.7-1.7a5.2 5.2 0 1 1 7.5 7.3L18 13.5M6 10.5l-1.7 1.8a5.2 5.2 0 1 0 7.4 7.4l1.8-1.7"/>
-          </svg>GitHub
-        </a>
-      </nav>
+      {% if page.location %}
+      <p class="home-location">
+        <svg viewBox="0 0 16 20" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M8 .7a7.2 7.2 0 0 0-7.2 7.2c0 3.51 4.62 9.13 6.59 11.28a.83.83 0 0 0 1.22 0C10.58 17.03 15.2 11.4 15.2 7.9A7.2 7.2 0 0 0 8 .7Zm0 4.4a2.65 2.65 0 1 0 0 5.3 2.65 2.65 0 0 0 0-5.3Z"/>
+        </svg>
+        <span>{{ page.location | escape }}</span>
+      </p>
+      {% endif %}
     </div>
   </header>
 
@@ -52,4 +30,52 @@ layout: default
     </div>
     {% include bloch-sphere.html %}
   </div>
+
+  <nav class="home-links" aria-label="Contact and profiles">
+    {% assign scholar_url = site.links.google_scholar | strip %}
+    {% capture scholar_label %}
+      <span class="contact-label">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m1.5 9 10.5-5 10.5 5L12 14zM5.5 11v5.3q6.5 5.3 13 0V11M22.5 9v7"/>
+        </svg>Google Scholar
+      </span>
+    {% endcapture %}
+    {% if scholar_url != "" %}
+      <a href="{{ scholar_url | escape }}">
+        {{ scholar_label }}
+        <span class="address">{{ scholar_url | escape }}</span>
+      </a>
+    {% else %}
+      <span role="link" aria-disabled="true" title="Google Scholar profile not linked">
+        {{ scholar_label }}
+        <span class="address" aria-hidden="true">—</span>
+      </span>
+    {% endif %}
+    <a href="mailto:{{ site.email | escape }}">
+      <span class="contact-label">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.6"/>
+          <path d="m3 6 9 7 9-7"/>
+        </svg>Email
+      </span>
+      <span class="address">{{ site.email | escape }}</span>
+    </a>
+    <a href="{{ site.links.orcid | escape }}">
+      <span class="contact-label">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M7.8 10v6m0-9v.5m3.2.6h2.4c5 0 5 7.9 0 7.9H11Z"/>
+        </svg>ORCID
+      </span>
+      <span class="address">{{ site.links.orcid | escape }}</span>
+    </a>
+    <a href="{{ site.links.github | escape }}">
+      <span class="contact-label">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m9 15 6-6M10.5 6l1.7-1.7a5.2 5.2 0 1 1 7.5 7.3L18 13.5M6 10.5l-1.7 1.8a5.2 5.2 0 1 0 7.4 7.4l1.8-1.7"/>
+        </svg>GitHub
+      </span>
+      <span class="address">{{ site.links.github | escape }}</span>
+    </a>
+  </nav>
 </article>
