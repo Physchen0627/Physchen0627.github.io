@@ -27,7 +27,7 @@ My research focuses on the theoretical properties of these codes and their appli
 
 ### Superconducting Quantum Circuits
 
-Superconducting quantum circuits are one of the leading hardware platforms for quantum computing. In this setting, dual-rail, cat, and Gottesman-Kitaev-Preskill (GKP) encodings offer different approaches to suppressing, detecting, or correcting physical errors.
+Superconducting quantum circuits are one of the leading hardware platforms for quantum computing. In this setting, dual-raila, cat, and Gottesman-Kitaev-Preskill (GKP) encodings offer different approaches to suppressing, detecting, or correcting physical errors.
 
 My current research investigates concatenated schemes that combine these inner encodings with outer quantum error correcting codes, as well as the associated fault-tolerant protocols and decoding methods.
 
