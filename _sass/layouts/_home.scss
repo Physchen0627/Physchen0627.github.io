@@ -12,12 +12,6 @@
   padding-top: 20px;
 }
 
-@media (min-width: 701px) {
-  .site-container:has(> .home-page) {
-    padding-top: clamp(12px, 15dvh - 96px, 32px);
-  }
-}
-
 // Keep the Home accent local to this layout.
 html[data-bs-theme="dark"]:has(.home-page) {
   --accent: #3dbaa8;
