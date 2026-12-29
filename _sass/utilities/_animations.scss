@@ -16,9 +16,12 @@
 
 // Back-to-top floating button
 .back-to-top {
-  position: fixed;
+  // Stay in the viewport until the end of main, without adding a row.
+  position: sticky;
   bottom: var(--space-8);
-  right: var(--space-8);
+  flex: none;
+  align-self: flex-end;
+  margin: -1rem var(--space-8) -1.5rem 0;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius-full);

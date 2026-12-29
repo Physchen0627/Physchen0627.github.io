@@ -8,8 +8,17 @@
   gap: var(--space-6);
 }
 
+// Center short pages together with their footer. Longer pages grow naturally.
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 .site-container {
+  width: 100%;
   max-width: var(--container-max);
-  margin: 0 auto;
+  margin: auto auto 0;
   padding: var(--space-8) var(--container-padding) 0;
 }

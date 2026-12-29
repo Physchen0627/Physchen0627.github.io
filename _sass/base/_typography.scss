@@ -86,6 +86,13 @@ mjx-container svg {
   color: var(--text-primary) !important;
 }
 
+// Keep long inline equations from widening the course page on phones.
+@media (max-width: 600px) {
+  .aqm-assignments p:has(mjx-container) {
+    overflow-x: auto;
+  }
+}
+
 .MathJax_ref,
 mjx-container a {
   color: var(--accent) !important;

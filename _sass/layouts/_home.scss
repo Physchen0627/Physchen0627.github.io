@@ -2,20 +2,26 @@
 // Home page — two-column grid, editorial feel
 // =============================================================
 
-.home-page {
+.home-page,
+.site-container:has(> .home-page) + .site-footer .container {
   max-width: 952px;
+}
+
+.home-page {
   margin: 0 auto;
   padding-top: 20px;
 }
 
-// Keep the Home accent and footer spacing local to this layout.
+@media (min-width: 701px) {
+  .site-container:has(> .home-page) {
+    padding-top: clamp(12px, 15dvh - 96px, 32px);
+  }
+}
+
+// Keep the Home accent local to this layout.
 html[data-bs-theme="dark"]:has(.home-page) {
   --accent: #3dbaa8;
   --accent-hover: #5dd4c2;
-}
-
-main:has(> .home-page) + .site-footer {
-  margin-top: 44px;
 }
 
 .home-profile {
@@ -134,7 +140,6 @@ main:has(> .home-page) + .site-footer {
 
 @media (max-width: 700px) {
   .home-page { padding-top: 0; }
-  main:has(> .home-page) + .site-footer { margin-top: 30px; }
 
   .home-profile {
     grid-template-columns: min(29%, 126px) minmax(0, 1fr);
