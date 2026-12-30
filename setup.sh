@@ -26,14 +26,15 @@ read -rp "Your institution: " INSTITUTION
 read -rp "Your email: " EMAIL
 
 echo ""
-echo "Updating _config.yml..."
-
-# Use sed to replace placeholder values
-sed -i.bak "s/^name: .*/name: \"$NAME\"/" _config.yml
-sed -i.bak "s/^title: .*/title: \"$TITLE\"/" _config.yml
-sed -i.bak "s/^institution: .*/institution: \"$INSTITUTION\"/" _config.yml
-sed -i.bak "s/^email: .*/email: $EMAIL/" _config.yml
-rm -f _config.yml.bak
+echo "Updating _pages/home.md..."
+ruby -rjson - "$NAME" "$TITLE" "$INSTITUTION" "$EMAIL" <<'RUBY'
+path = "_pages/home.md"
+content = File.read(path)
+%w[name position institution email].zip(ARGV).each do |key, value|
+  content.sub!(/^  #{key}: .*$/) { "  #{key}: #{JSON.generate(value)}" } or abort "Missing profile field #{key}"
+end
+File.write(path, content)
+RUBY
 
 echo "Done!"
 echo ""
@@ -42,9 +43,9 @@ echo "  Next steps:"
 echo "============================================="
 echo ""
 echo "  1. Add your profile photo to images/"
-echo "     (update 'photo' in _config.yml to match)"
+echo "     (update 'photo' in _pages/home.md to match)"
 echo ""
-echo "  2. Add your links in _config.yml (Step 2)"
+echo "  2. Add your links under profile.links in _pages/home.md"
 echo ""
 echo "  3. Edit your publications in assets/ref.bib"
 echo ""

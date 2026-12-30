@@ -260,9 +260,9 @@ __Using this template? Share your site and I'll add it here!__
 
 ### For New Users
 - **Interactive setup script** — run `./setup.sh` to fill in your name, title, and institution
-- **4-step `_config.yml`** — numbered sections with inline comments guide you through setup
+- **Shared profile** — edit `_pages/home.md` to update the site identity and contact links
 - **Well-commented data files** — every field in `_data/*.yml` is explained with examples
-- **Smart link handling** — empty links in config are automatically hidden (no broken icons)
+- **Google Scholar** — leave the URL empty to display a placeholder until a profile is available
 
 ### Technical
 - **Modular SASS** — organized into `base/`, `components/`, `layouts/`, `utilities/`
@@ -289,7 +289,7 @@ __Using this template? Share your site and I'll add it here!__
 3. **Configure** your site:
    ```bash
    ./setup.sh          # interactive setup, or
-   vim _config.yml     # edit Steps 1-4 directly
+   vim _pages/home.md  # edit the profile and bio directly
    ```
 4. **Add your publications** to `assets/ref.bib`
 5. **Customize** data files in `_data/` (team members, news, awards, etc.)
@@ -323,41 +323,31 @@ npm install
 
 ### Step 3: Configure Your Identity
 
-Open `_config.yml` and fill in your information. The file is organized into numbered steps:
+Edit the `profile` section at the top of `_pages/home.md`. The first sentence of the biography uses the position and institution below. The shared layouts and RSS feed read the same profile.
 
 ```yaml
-# STEP 1: Your Identity
-name: "Jane Smith"
-title: "Assistant Professor of Computer Science"
-institution: "Stanford University"
-email: jsmith@stanford.edu
-photo: headshot.jpg   # place your photo in images/
+profile:
+  name: "Jane Smith"
+  position: "Professor of Computer Science"
+  institution: "Stanford University"
+  location: "Stanford, California, USA"
+  photo: "headshot.jpg"
+  email: "jsmith@stanford.edu"
+  links:
+    google_scholar: ""
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+    github: "https://github.com/yourusername"
 ```
 
-Or run the interactive setup script:
-
-```bash
-./setup.sh
-```
+You can also run `./setup.sh` to fill in the name, position, institution and email.
 
 ### Step 4: Add Your Links
 
-Still in `_config.yml`, add your academic profiles. Delete any you don't use:
-
-```yaml
-# STEP 2: Your Links
-links:
-  google_scholar: "https://scholar.google.com/citations?user=YOUR_ID"
-  github: "https://github.com/yourusername"
-  orcid: "https://orcid.org/0000-0000-0000-0000"
-  cv: "papers/cv.pdf"        # place your CV in the papers/ directory
-  twitter: ""                # leave blank to hide
-  linkedin: ""
-```
+Edit `profile.links` in the same file. Use full URLs and keep the indentation shown above. An empty `google_scholar` value keeps the placeholder on the home page.
 
 ### Step 5: Add Your Photo
 
-Place your profile photo in the `images/` directory. Update the `photo` field in `_config.yml` to match the filename.
+Place the image in `images/` and set `profile.photo` in `_pages/home.md` to its filename.
 
 ### Step 6: Add Publications
 
@@ -377,15 +367,7 @@ Edit `assets/ref.bib` with your BibTeX entries. The publications page is auto-ge
 }
 ```
 
-To bold your name in the publication list, update the scholar settings in `_config.yml`:
-
-```yaml
-scholar:
-  last_name: Smith
-  first_name: [Jane, J.]
-```
-
-Then uncomment the name-bolding line in `_layouts/bibtemplate.html`.
+The bibliography uses the final word of the profile name as the family name. The publication template lives in `_layouts/bibtemplate.html`.
 
 ### Step 7: Add Team Members
 
@@ -416,7 +398,7 @@ Edit `_data/news.yml` (newest first):
 
 Each page in `_pages/` is a Markdown file. Edit the content directly:
 
-- `home.md` — your welcome text and bio
+- `home.md` — your shared profile, contact links and bio
 - `research.md` — describe your research areas
 - `software.md` — list your software projects
 - `teaching.md` — list your courses
@@ -452,16 +434,12 @@ Your site will be live at `https://YOUR_USERNAME.github.io` within a few minutes
 
 ## Customization
 
-### _config.yml
+### Profile and site settings
 
-The config file is organized into 4 numbered steps:
-
-| Step | Section | What to fill in |
-|------|---------|-----------------|
-| 1 | **Your Identity** | Name, title, institution, email, photo |
-| 2 | **Your Links** | Google Scholar, GitHub, ORCID, Twitter, LinkedIn, CV |
-| 3 | **Site Settings** | Accent color, dark mode toggle, analytics |
-| 4 | **Your Pages** | Comment out any pages you don't need |
+| File | What to edit |
+|------|--------------|
+| `_pages/home.md` | Name, position, institution, location, photo, email, links and bio |
+| `_config.yml` | Site URL, colors, dark mode, analytics, navigation and build settings |
 
 ### Data Files
 
@@ -503,8 +481,6 @@ For JavaScript, edit `assets/js/site.js` then run `npm run build` to minify. Pre
 ## Publications
 
 Publications are managed via [Jekyll Scholar](https://github.com/inukshuk/jekyll-scholar) using BibTeX. Edit `assets/ref.bib` with your references.
-
-Update `scholar.last_name` and `scholar.first_name` in `_config.yml` to auto-bold your name in the publication list.
 
 ## Hosting
 
