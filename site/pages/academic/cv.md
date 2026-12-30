@@ -20,7 +20,7 @@ Nanjing Normal University, Nanjing, China
 
 <p>
   <small>
-    You can view or download my full
+    You can view my full
     <a href="{{ '/assets/pdf/Gong_Chen_CV.pdf' | relative_url }}"
        target="_blank" rel="noopener">CV</a>
     here.
