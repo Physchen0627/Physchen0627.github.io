@@ -1,4 +1,11 @@
-# Personal details, links and biography are in _pages/home.md.
+# 个人资料、链接和简介请编辑 site/pages/home.md。
+# 在仓库根目录运行 Jekyll。插件目录相对根目录，其余页面和主题目录相对 site/。
+source: site
+collections_dir: pages/blogs
+layouts_dir: _theme/layouts
+includes_dir: _theme/includes
+plugins_dir: site/_theme/plugins
+
 # Site settings
 accent_color: "#1a7a6d"      # theme color for links and buttons
 dark_mode: true              # show dark mode toggle in navbar
@@ -22,11 +29,8 @@ nav_pages:
 # ============================================================
 # Advanced Settings (you probably don't need to change these)
 # ============================================================
-include:
-  - .htaccess
-  - _pages
-
 sass:
+  sass_dir: _theme/sass
   quiet_deps: true
   style: compressed
 
@@ -50,30 +54,15 @@ kramdown:
 plugins: ["jekyll/scholar", "jekyll-sitemap"]
 
 scholar:
-  style: citesty
+  style: site/pages/academic/_bibliography/citesty.csl
   locale: en
-  source: /assets/
+  source: pages/academic/_bibliography
   bibliography: ref.bib
   bibliography_template: bibtemplate
   sort_by: year, month
   order: descending
   replace_strings: true
   join_strings: true
-  details_dir: bibliography
-  details_layout: bibtex.html
-  details_link: Details
   query: "@*"
   bibliography_list_attributes:
     reversed: "reversed"
-
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - update_bootstrap.sh
-  - switch_theme.sh
-  - tags
-  - Rakefile
-  - node_modules
-  - package.json
-  - package-lock.json
-  - docs
