@@ -41,13 +41,13 @@ permalink: /gallery/japan-2026/
      alt="Tsutenkaku tower"
      style="max-width: 100%; height: auto;">
 
-*Tsutenkaku tower*
+*Tsutenkaku Tower*
 
 <img src="{{ '/images/gallery/japan-2026/osaka-castle.jpg' | relative_url }}"
      alt="Osaka castle"
      style="max-width: 100%; height: auto;">
 
-*Osaka castle*
+*Osaka Castle*
 
 ### Kyoto
 
@@ -55,7 +55,7 @@ permalink: /gallery/japan-2026/
      alt="Kyoto university"
      style="max-width: 100%; height: auto;">
 
-*Kyoto university*
+*Kyoto University*
 
 <img src="{{ '/images/gallery/japan-2026/campus.jpg' | relative_url }}"
      alt="campus"
@@ -73,19 +73,19 @@ permalink: /gallery/japan-2026/
      alt="Kinkaku-ji"
      style="max-width: 100%; height: auto;">
 
-*Kinkaku temple*
+*Kinkaku Temple*
 
 <img src="{{ '/images/gallery/japan-2026/kiyomizu-dera.jpg' | relative_url }}"
      alt="kiyomizu-dera"
      style="max-width: 100%; height: auto;">
 
-*Kiyomizu temple*
+*Kiyomizu Temple*
 
 <img src="{{ '/images/gallery/japan-2026/kamo-river.jpg' | relative_url }}"
      alt="Kamo river"
      style="max-width: 100%; height: auto;">
 
-*Kamo river*
+*Kamo River*
 
 <img src="{{ '/images/gallery/japan-2026/fushimi-inari-taisha.jpg' | relative_url }}"
      alt="Fushimi inari-taisha"
@@ -97,13 +97,13 @@ permalink: /gallery/japan-2026/
      alt="uji"
      style="max-width: 100%; height: auto;">
 
-*Uji-Daikichi mountain*
+*Uji-Daikichi Mountain*
 
 <img src="{{ '/images/gallery/japan-2026/eikando-temple.jpg' | relative_url }}"
      alt="Eikandotemple"
      style="max-width: 100%; height: auto;">
 
-*Eikando temple*
+*Eikando Temple*
 
 ### Tokyo
 
@@ -111,7 +111,7 @@ permalink: /gallery/japan-2026/
      alt="Tokyo tower"
      style="max-width: 100%; height: auto;">
 
-*Tokyo tower*
+*Tokyo Tower*
 
 <img src="{{ '/images/gallery/japan-2026/tokyouniversity.jpg' | relative_url }}"
      alt="University of tokyo"
@@ -129,7 +129,7 @@ permalink: /gallery/japan-2026/
      alt="sensojitemple"
      style="max-width: 100%; height: auto;">
 
-*Sensoji temple*
+*Sensoji Temple*
 
 <img src="{{ '/images/gallery/japan-2026/yourname.jpg' | relative_url }}"
      alt="yourname"
@@ -141,7 +141,7 @@ permalink: /gallery/japan-2026/
      alt="meijishrine"
      style="max-width: 100%; height: auto;">
 
-*Meiji shrine*
+*Meiji Shrine*
 
 <img src="{{ '/images/gallery/japan-2026/kamakuraenoshima.jpg' | relative_url }}"
      alt="kamakuraenoshima"
@@ -153,6 +153,6 @@ permalink: /gallery/japan-2026/
      alt="shichirigahamabeach"
      style="max-width: 100%; height: auto;">
 
-*Shichirigahama beach*
+*Shichirigahama Beach*
 
 </div>
