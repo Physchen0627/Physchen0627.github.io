@@ -21,9 +21,9 @@ permalink: /research/
 
 ### Quantum Error Correction
 
-Quantum error correction is essential for scalable quantum computation, as quantum systems are inherently vulnerable to noise. By encoding quantum information redundantly across multiple physical qubits, we can protect it against errors. The surface code has long been a leading approach to quantum error correction owing to its topological protection. More recently, quantum low-Density-parity-check (qLDPC) codes have attracted growing research interest. 
+Quantum error correction is essential for scalable quantum computation, as quantum systems are inherently vulnerable to noise. By encoding quantum information redundantly across multiple physical qubits, we can protect it against errors. The surface code has long been a leading approach to quantum error correction owing to its topological protection. More recently, quantum low-density-parity-check (qLDPC) codes have attracted growing research interest. 
 
-My research focuses on the theoretical properties of these codes and their applications to fault-tolerant quantum computing. More broadly, i remain curious about the connections between quantum error correction and quantum many-body, quantum metrology, and the theory of open quantum systems.
+My research focuses on the theoretical properties of these codes and their applications to fault-tolerant quantum computing. More broadly, I remain curious about the connections between quantum error correction and quantum many-body systems, quantum metrology, and the theory of open quantum systems.
 
 ### Superconducting Quantum Circuits
 

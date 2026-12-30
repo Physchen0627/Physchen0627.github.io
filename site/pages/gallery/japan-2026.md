@@ -67,7 +67,7 @@ permalink: /gallery/japan-2026/
      alt="Prof.Dr.Yukawa"
      style="max-width: 100%; height: auto;">
 
-*Dr.Yukawa*
+*Dr. Yukawa*
 
 <img src="{{ '/images/gallery/japan-2026/kinkaku-ji.jpg' | relative_url }}"
      alt="Kinkaku-ji"
@@ -100,7 +100,7 @@ permalink: /gallery/japan-2026/
 *Uji-Daikichi mountain*
 
 <img src="{{ '/images/gallery/japan-2026/eikando-temple.jpg' | relative_url }}"
-     alt="uji--Daikichiyama"
+     alt="Eikandotemple"
      style="max-width: 100%; height: auto;">
 
 *Eikando temple*
@@ -141,7 +141,7 @@ permalink: /gallery/japan-2026/
      alt="meijishrine"
      style="max-width: 100%; height: auto;">
 
-*Meji shrine*
+*Meiji shrine*
 
 <img src="{{ '/images/gallery/japan-2026/kamakuraenoshima.jpg' | relative_url }}"
      alt="kamakuraenoshima"
