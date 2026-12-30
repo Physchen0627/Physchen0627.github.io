@@ -13,6 +13,7 @@ permalink: /cv/
 **M.S. in Physics**<br>
 Huazhong University of Science and Technology, Wuhan, China<br>
 Sep 2025 – Present
+Supervisor: Prof. Yong Hu
 
 **B.S. in Physics**<br>
 Nanjing Normal University, Nanjing, China<br>
