@@ -19,7 +19,7 @@ profile:
 ---
 
 I am a {{ page.profile.position }} at {{ page.profile.institution }}.<br>
-My research interests lie in **theoretical physics** and **quantum computing**, with a particular focus on **quantum error correction in superconducting quantum circuits**.
+My research interests lie in **Theoretical Physics** and **Quantum Computing**, with a particular focus on **Quantum Error Correction in Superconducting Quantum Circuits**.
 
 And, of course, I remain curious about the physical world in all its forms.
 {: .home-aside }
