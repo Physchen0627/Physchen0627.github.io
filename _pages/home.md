@@ -11,7 +11,7 @@ profile:
   institution: "Huazhong University of Science and Technology"
   location: "Wuhan, Hubei, China"
   photo: "headshot.jpg"   # images/ 目录下的文件名
-  email: "Physchen0627@gmail.com"
+  email: "physchen0627@gmail.com"
   links:
     google_scholar: ""    # 填入完整网址即可启用，留空时显示占位符
     orcid: "https://orcid.org/0009-0001-6170-5800"
