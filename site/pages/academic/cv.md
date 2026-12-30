@@ -18,4 +18,13 @@ Research Topic: Quantum Error Correction
 **B.Sc. in Physics**&emsp;&emsp;&emsp;&emsp;*Sep 2019 – Jun 2023*<br>
 Nanjing Normal University, Nanjing, China
 
+<p>
+  <small>
+    You can view or download my full
+    <a href="{{ '/assets/pdf/Gong_Chen_CV.pdf' | relative_url }}"
+       target="_blank" rel="noopener">CV</a>
+    here.
+  </small>
+</p>
+
 </div>
