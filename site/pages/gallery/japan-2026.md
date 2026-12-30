@@ -91,7 +91,7 @@ permalink: /gallery/japan-2026/
      alt="Fushimi inari-taisha"
      style="max-width: 100%; height: auto;">
 
-*Fushimi Inari-taisha*
+*Fushimi Inari-Taisha*
 
 <img src="{{ '/images/gallery/japan-2026/uji.jpg' | relative_url }}"
      alt="uji"
