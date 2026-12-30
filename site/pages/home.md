@@ -6,7 +6,7 @@ permalink: /
 
 # 全站个人资料。修改引号内的内容，保留行首的空格。
 profile:
-  name: "Gong Chen(陈功)"
+  name: "Gong Chen"
   position: "Master's student in Physics"
   institution: "Huazhong University of Science and Technology"
   location: "Wuhan, Hubei, China"
