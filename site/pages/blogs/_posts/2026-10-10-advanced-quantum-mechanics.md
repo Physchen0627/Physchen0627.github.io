@@ -539,7 +539,7 @@ coursework: true
   <p>1. 证明：</p>
     <div class="aqm-equation">
       \[
-      [H,\vec{L}^{2}] = 0,[H,L_i] \neq 0.
+      [H,\mathbf{L}^{2}] = 0,[H,L_i] \neq 0.
       \]
     </div>
   
